@@ -6,12 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>treeml &mdash; treeml  documentation</title>
+<title>treeml — Phylogenetic machine learning in Python</title>
+
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=83f1d849" />
 
   
+    <link rel="canonical" href="https://jlsteenwyk.com/treeml/" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
@@ -25,7 +27,27 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="About" href="about/index.html" /> 
+    <link rel="next" title="About" href="about/index.html" />
+ 
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="help" type="text/plain" href="llms.txt" title="treeml documentation index">
+
+
+<meta name="description" content="treeml provides scikit-learn compatible models for species data that account for shared evolutionary history. Install it and fit a phylogenetic random forest.">
+<meta property="og:description" content="treeml provides scikit-learn compatible models for species data that account for shared evolutionary history. Install it and fit a phylogenetic random forest.">
+
+<meta property="og:title" content="treeml — Phylogenetic machine learning in Python">
+<meta property="og:site_name" content="treeml">
+<meta property="og:url" content="https://jlsteenwyk.com/treeml/">
+<meta property="og:type" content="website">
+
+<meta name="twitter:card" content="summary">
+
+<link rel="describedby" type="application/ld+json" href="software.jsonld">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@id": "https://jlsteenwyk.com/treeml/#software", "@type": ["SoftwareApplication", "SoftwareSourceCode"], "applicationCategory": "ScienceApplication", "codeRepository": "https://github.com/JLSteenwyk/treeml", "description": "treeml provides scikit-learn compatible models for species data that account for shared evolutionary history. Install it and fit a phylogenetic random forest.", "downloadUrl": "https://pypi.org/project/treeml/", "isAccessibleForFree": true, "license": "https://github.com/JLSteenwyk/treeml/blob/main/LICENSE.md", "maintainer": {"@id": "https://jlsteenwyk.com/#person", "@type": "Person", "name": "Jacob L. Steenwyk", "url": "https://jlsteenwyk.com/"}, "name": "treeml", "programmingLanguage": "Python", "runtimePlatform": "Python 3.11 or newer", "url": "https://jlsteenwyk.com/treeml/"}</script>
+
+
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -52,7 +74,7 @@
 <li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Advanced Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
 <li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related phylogenetics tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a></li>
 </ul>
 
@@ -82,8 +104,12 @@
   <section id="treeml">
 <h1>treeml<a class="headerlink" href="#treeml" title="Link to this heading"></a></h1>
 <hr class="docutils" />
-<p>treeml is a phylogenetic machine learning library that provides scikit-learn compatible estimators accounting for evolutionary non-independence among species.</p>
-<p>If you found treeml useful, please cite: [TBD]</p>
+<p>treeml is a free, open-source Python library for phylogenetic machine learning. It provides
+scikit-learn compatible models, including random forests, gradient boosting and support vector
+machines, that account for shared evolutionary history among species. It requires Python 3.11 or
+newer.</p>
+<p>To cite treeml, name the version you used and link to the
+<a class="reference external" href="https://github.com/JLSteenwyk/treeml">GitHub repository</a>.</p>
 <section id="quick-start">
 <h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
 <p>These two lines represent the simplest method to rapidly install and use treeml.</p>
@@ -102,7 +128,7 @@ pip<span class="w"> </span>install<span class="w"> </span>treeml
 </div>
 <p>Below are more detailed instructions, including alternative installation methods.</p>
 <p><strong>1) Installation</strong></p>
-<p>To help ensure treeml can be installed using your favorite workflow, we have made treeml available from pip, source, and the anaconda cloud.</p>
+<p>To help ensure treeml can be installed using your favorite workflow, we have made treeml available from pip and source.</p>
 <p><strong>Install from pip</strong></p>
 <p>To install from pip, use the following commands:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># create virtual environment</span>
@@ -146,15 +172,6 @@ make<span class="w"> </span>install
 </pre></div>
 </div>
 <p>Note: the virtual environment must be activated to use treeml.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Install from anaconda</strong></p>
-<p>To install via anaconda, execute the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>bioconda::treeml
-</pre></div>
-</div>
-<p>Visit here for more information: <a class="reference external" href="https://anaconda.org/bioconda/treeml">https://anaconda.org/bioconda/treeml</a></p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
@@ -211,8 +228,22 @@ make<span class="w"> </span>install
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
-<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related phylogenetics tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-is-phylogenetic-non-independence">What is phylogenetic non-independence?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#why-not-just-use-pgls">Why not just use PGLS?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#when-should-i-use-phylogenetic-correction">When should I use phylogenetic correction?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-tree-format-does-treeml-accept">What tree format does treeml accept?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#can-i-use-treeml-with-scikit-learn-s-cross-val-score-and-gridsearchcv">Can I use treeml with scikit-learn's cross_val_score and GridSearchCV?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-is-eigenvector-augmentation">What is eigenvector augmentation?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-is-phylogenetic-whitening">What is phylogenetic whitening?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-is-the-difference-between-phylodistancecv-and-phylocladecv">What is the difference between PhyloDistanceCV and PhyloCladeCV?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#can-i-use-gene-trees-for-discordance-aware-correction">Can I use gene trees for discordance-aware correction?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-do-the-different-combinations-of-whiten-features-and-include-eigenvectors-do">What do the different combinations of whiten_features and include_eigenvectors do?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#why-does-phylogenetic-whitening-sometimes-hurt-performance">Why does phylogenetic whitening sometimes hurt performance?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#i-am-having-trouble-installing-treeml-what-should-i-do">I am having trouble installing treeml, what should I do?</a></li>
+</ul>
+</li>
 </ul>
 </div>
 <hr class="docutils" />

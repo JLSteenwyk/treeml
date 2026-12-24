@@ -6,12 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAQ &mdash; treeml  documentation</title>
+<title>Phylogenetic machine learning FAQ — treeml</title>
+
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=83f1d849" />
 
   
+    <link rel="canonical" href="https://jlsteenwyk.com/treeml/frequently_asked_questions/" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
@@ -25,7 +27,25 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="prev" title="Other software" href="../other_software/index.html" /> 
+    <link rel="prev" title="Related phylogenetics tools" href="../other_software/index.html" />
+ 
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<link rel="help" type="text/plain" href="../llms.txt" title="treeml documentation index">
+
+
+<meta name="description" content="What is phylogenetic non-independence, when should you correct for it and how does treeml differ from PGLS? Find answers on trees and validation.">
+<meta property="og:description" content="What is phylogenetic non-independence, when should you correct for it and how does treeml differ from PGLS? Find answers on trees and validation.">
+
+<meta property="og:title" content="Phylogenetic machine learning FAQ — treeml">
+<meta property="og:site_name" content="treeml">
+<meta property="og:url" content="https://jlsteenwyk.com/treeml/frequently_asked_questions/">
+<meta property="og:type" content="article">
+
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/treeml/#software", "name": "treeml", "url": "https://jlsteenwyk.com/treeml/"}, "description": "What is phylogenetic non-independence, when should you correct for it and how does treeml differ from PGLS? Find answers on trees and validation.", "headline": "Phylogenetic machine learning FAQ \u2014 treeml", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "treeml documentation", "url": "https://jlsteenwyk.com/treeml/"}, "url": "https://jlsteenwyk.com/treeml/frequently_asked_questions/"}</script>
+
+
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -52,8 +72,22 @@
 <li class="toctree-l1"><a class="reference internal" href="../advanced/index.html">Advanced Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Other software</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Related phylogenetics tools</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-phylogenetic-non-independence">What is phylogenetic non-independence?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#why-not-just-use-pgls">Why not just use PGLS?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-should-i-use-phylogenetic-correction">When should I use phylogenetic correction?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-tree-format-does-treeml-accept">What tree format does treeml accept?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#can-i-use-treeml-with-scikit-learn-s-cross-val-score-and-gridsearchcv">Can I use treeml with scikit-learn's cross_val_score and GridSearchCV?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-eigenvector-augmentation">What is eigenvector augmentation?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-phylogenetic-whitening">What is phylogenetic whitening?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-the-difference-between-phylodistancecv-and-phylocladecv">What is the difference between PhyloDistanceCV and PhyloCladeCV?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#can-i-use-gene-trees-for-discordance-aware-correction">Can I use gene trees for discordance-aware correction?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-do-the-different-combinations-of-whiten-features-and-include-eigenvectors-do">What do the different combinations of whiten_features and include_eigenvectors do?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#why-does-phylogenetic-whitening-sometimes-hurt-performance">Why does phylogenetic whitening sometimes hurt performance?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#i-am-having-trouble-installing-treeml-what-should-i-do">I am having trouble installing treeml, what should I do?</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -81,80 +115,72 @@
              
   <section id="faq">
 <span id="id1"></span><h1>FAQ<a class="headerlink" href="#faq" title="Link to this heading"></a></h1>
-<p><strong>What is phylogenetic non-independence?</strong></p>
+<section id="what-is-phylogenetic-non-independence">
+<h2>What is phylogenetic non-independence?<a class="headerlink" href="#what-is-phylogenetic-non-independence" title="Link to this heading"></a></h2>
 <p>Species are related through evolution. Closely related species tend to have similar
 traits not because of shared selective pressures but because they inherited those
 traits from a common ancestor. Standard ML methods assume observations are independent,
 which species data violates. Ignoring this non-independence can inflate performance
 metrics and lead to biased inferences.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Why not just use PGLS?</strong></p>
+</section>
+<section id="why-not-just-use-pgls">
+<h2>Why not just use PGLS?<a class="headerlink" href="#why-not-just-use-pgls" title="Link to this heading"></a></h2>
 <p>PGLS (Phylogenetic Generalized Least Squares) is a linear method. It works well for
 linear relationships, but many biological relationships are non-linear. treeml extends
 phylogenetic correction to non-linear ML methods like Random Forest, Gradient Boosting,
 and SVM while remaining compatible with scikit-learn workflows.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>When should I use phylogenetic correction?</strong></p>
+</section>
+<section id="when-should-i-use-phylogenetic-correction">
+<h2>When should I use phylogenetic correction?<a class="headerlink" href="#when-should-i-use-phylogenetic-correction" title="Link to this heading"></a></h2>
 <p>Whenever your rows are species (or populations, strains) that are related by a
 phylogenetic tree and you want to avoid confounding due to shared ancestry. This
 applies to both regression and classification tasks.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>What tree format does treeml accept?</strong></p>
+</section>
+<section id="what-tree-format-does-treeml-accept">
+<h2>What tree format does treeml accept?<a class="headerlink" href="#what-tree-format-does-treeml-accept" title="Link to this heading"></a></h2>
 <p>treeml reads trees via BioPython's <code class="docutils literal notranslate"><span class="pre">Phylo</span></code> module. Newick and Nexus formats are
 supported. Trees should be rooted and have branch lengths for best results. treeml
 will warn if the tree appears unrooted (root has more than 2 children) or if any
 terminals have missing branch lengths.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Can I use treeml with scikit-learn's cross_val_score and GridSearchCV?</strong></p>
+</section>
+<section id="can-i-use-treeml-with-scikit-learn-s-cross-val-score-and-gridsearchcv">
+<h2>Can I use treeml with scikit-learn's cross_val_score and GridSearchCV?<a class="headerlink" href="#can-i-use-treeml-with-scikit-learn-s-cross-val-score-and-gridsearchcv" title="Link to this heading"></a></h2>
 <p>Yes. All treeml estimators are scikit-learn compatible. Use <code class="docutils literal notranslate"><span class="pre">PhyloDistanceCV</span></code> or
 <code class="docutils literal notranslate"><span class="pre">PhyloCladeCV</span></code> as the <code class="docutils literal notranslate"><span class="pre">cv</span></code> argument to ensure phylogenetic-aware splitting.
 <code class="docutils literal notranslate"><span class="pre">PhyloGridSearchCV</span></code> and <code class="docutils literal notranslate"><span class="pre">PhyloRandomizedSearchCV</span></code> provide convenience wrappers
 that automatically bind tree and species_names.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>What is eigenvector augmentation?</strong></p>
+</section>
+<section id="what-is-eigenvector-augmentation">
+<h2>What is eigenvector augmentation?<a class="headerlink" href="#what-is-eigenvector-augmentation" title="Link to this heading"></a></h2>
 <p>treeml extracts eigenvectors from the phylogenetic variance-covariance (VCV) matrix
 using PCoA-like decomposition (double-centering followed by eigendecomposition).
 These eigenvectors capture phylogenetic structure and are appended as additional
 features. The <code class="docutils literal notranslate"><span class="pre">eigenvector_variance</span></code> parameter controls how many eigenvectors are
 retained based on the fraction of variance explained (default: 90%).</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>What is phylogenetic whitening?</strong></p>
+</section>
+<section id="what-is-phylogenetic-whitening">
+<h2>What is phylogenetic whitening?<a class="headerlink" href="#what-is-phylogenetic-whitening" title="Link to this heading"></a></h2>
 <p>Phylogenetic whitening transforms the data using the Cholesky decomposition of the
 VCV matrix. Under a Brownian motion model of evolution, this transformation removes
 phylogenetic autocorrelation, making the observations independent. treeml can whiten
 both features (<code class="docutils literal notranslate"><span class="pre">whiten_features=True</span></code>) and the target variable
 (<code class="docutils literal notranslate"><span class="pre">whiten_target=True</span></code>, regressors only).</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>What is the difference between PhyloDistanceCV and PhyloCladeCV?</strong></p>
+</section>
+<section id="what-is-the-difference-between-phylodistancecv-and-phylocladecv">
+<h2>What is the difference between PhyloDistanceCV and PhyloCladeCV?<a class="headerlink" href="#what-is-the-difference-between-phylodistancecv-and-phylocladecv" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">PhyloDistanceCV</span></code> groups species by phylogenetic distance using hierarchical clustering
 (UPGMA) and assigns groups to folds. <code class="docutils literal notranslate"><span class="pre">PhyloCladeCV</span></code> holds out entire monophyletic clades,
 which is a stricter separation because the entire evolutionary lineage is held out.
 <code class="docutils literal notranslate"><span class="pre">PhyloCladeCV</span></code> may produce uneven fold sizes depending on tree topology.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Can I use gene trees for discordance-aware correction?</strong></p>
+</section>
+<section id="can-i-use-gene-trees-for-discordance-aware-correction">
+<h2>Can I use gene trees for discordance-aware correction?<a class="headerlink" href="#can-i-use-gene-trees-for-discordance-aware-correction" title="Link to this heading"></a></h2>
 <p>Yes. All estimators accept an optional <code class="docutils literal notranslate"><span class="pre">gene_trees</span></code> argument. When provided, the VCV
 matrix is constructed accounting for gene tree discordance (e.g., due to incomplete
 lineage sorting) rather than using only the species tree.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>What do the different combinations of whiten_features and include_eigenvectors do?</strong></p>
+</section>
+<section id="what-do-the-different-combinations-of-whiten-features-and-include-eigenvectors-do">
+<h2>What do the different combinations of whiten_features and include_eigenvectors do?<a class="headerlink" href="#what-do-the-different-combinations-of-whiten-features-and-include-eigenvectors-do" title="Link to this heading"></a></h2>
 <p>treeml's two main phylogenetic correction parameters can be combined in four ways,
 each with different implications for how phylogeny enters the model:</p>
 <table class="docutils align-default">
@@ -211,10 +237,9 @@ signal. When the trait is phylogenetically labile, whitening removes confounding
 structure. Eigenvector augmentation is generally safe to include in either case since the
 model can learn to ignore uninformative eigenvectors. We recommend comparing multiple
 combinations using phylogenetic-aware CV to determine the best approach for your dataset.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Why does phylogenetic whitening sometimes hurt performance?</strong></p>
+</section>
+<section id="why-does-phylogenetic-whitening-sometimes-hurt-performance">
+<h2>Why does phylogenetic whitening sometimes hurt performance?<a class="headerlink" href="#why-does-phylogenetic-whitening-sometimes-hurt-performance" title="Link to this heading"></a></h2>
 <p>When both the trait and genomic features are strongly phylogenetically conserved (e.g.,
 Pagel's λ &gt; 0.8), the shared phylogenetic structure between features and trait is
 genuinely predictive — not a statistical confound. Whitening with L⁻¹X removes this
@@ -237,22 +262,22 @@ trait signal.</p></li>
 <li><p><strong>Traits with strong phylogenetic signal</strong> (high λ): whitening is more likely to hurt.</p></li>
 <li><p><strong>Traits with weak phylogenetic signal</strong> (low λ): whitening is more likely to help.</p></li>
 </ul>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>I am having trouble installing treeml, what should I do?</strong></p>
+</section>
+<section id="i-am-having-trouble-installing-treeml-what-should-i-do">
+<h2>I am having trouble installing treeml, what should I do?<a class="headerlink" href="#i-am-having-trouble-installing-treeml-what-should-i-do" title="Link to this heading"></a></h2>
 <p>Please install treeml using a virtual environment as directed in the installation
 instructions. treeml requires Python &gt;= 3.11. If you are still running into issues
 after installing in a virtual environment, please contact the developer via <a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a>
 or open a GitHub <a class="reference external" href="https://github.com/jlsteenwyk/treeml/issues">issue</a>.</p>
 <hr class="docutils" />
 </section>
+</section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../other_software/index.html" class="btn btn-neutral float-left" title="Other software" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../other_software/index.html" class="btn btn-neutral float-left" title="Related phylogenetics tools" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
     </div>
 
   <hr/>

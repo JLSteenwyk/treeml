@@ -6,12 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About &mdash; treeml  documentation</title>
+<title>About treeml — Why species data need correction</title>
+
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=83f1d849" />
 
   
+    <link rel="canonical" href="https://jlsteenwyk.com/treeml/about/" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
@@ -26,7 +28,25 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Advanced Usage" href="../advanced/index.html" />
-    <link rel="prev" title="treeml" href="../index.html" /> 
+    <link rel="prev" title="treeml" href="../index.html" />
+ 
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<link rel="help" type="text/plain" href="../llms.txt" title="treeml documentation index">
+
+
+<meta name="description" content="Related species are not independent data points. Learn how treeml corrects for shared ancestry with eigenvectors, whitening and cross-validation.">
+<meta property="og:description" content="Related species are not independent data points. Learn how treeml corrects for shared ancestry with eigenvectors, whitening and cross-validation.">
+
+<meta property="og:title" content="About treeml — Why species data need correction">
+<meta property="og:site_name" content="treeml">
+<meta property="og:url" content="https://jlsteenwyk.com/treeml/about/">
+<meta property="og:type" content="article">
+
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/treeml/#software", "name": "treeml", "url": "https://jlsteenwyk.com/treeml/"}, "description": "Related species are not independent data points. Learn how treeml corrects for shared ancestry with eigenvectors, whitening and cross-validation.", "headline": "About treeml \u2014 Why species data need correction", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "treeml documentation", "url": "https://jlsteenwyk.com/treeml/"}, "url": "https://jlsteenwyk.com/treeml/about/"}</script>
+
+
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -58,7 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../advanced/index.html">Advanced Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Other software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Related phylogenetics tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">FAQ</a></li>
 </ul>
 
@@ -89,7 +109,7 @@
 <h1>About<a class="headerlink" href="#about" title="Link to this heading"></a></h1>
 <hr class="docutils" />
 <p><strong>Tree</strong> <strong>M</strong>achine <strong>L</strong>earning (<strong>treeml</strong>) was developed by
-<a class="reference external" href="https://jlsteenwyk.github.io/">Jacob L. Steenwyk</a> to address a fundamental challenge
+<a class="reference external" href="https://jlsteenwyk.com/">Jacob L. Steenwyk</a> to address a fundamental challenge
 in comparative biology: species are not independent data points due to shared evolutionary history.</p>
 <p>Standard machine learning methods assume that observations are independent. However, closely related
 species tend to have similar traits not because of shared selective pressures but because they
@@ -109,19 +129,16 @@ against R's <code class="docutils literal notranslate"><span class="pre">ape</sp
 <section id="the-developer">
 <h2>The Developer<a class="headerlink" href="#the-developer" title="Link to this heading"></a></h2>
 <hr class="docutils" />
-<p>treeml is developed and maintained by <a class="reference external" href="https://jlsteenwyk.github.io/">Jacob L. Steenwyk</a>.</p>
+<p>treeml is developed and maintained by <a class="reference external" href="https://jlsteenwyk.com/">Jacob L. Steenwyk</a>.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
 <p><a class="reference internal" href="../_images/Steenwyk.jpg"><img alt="JLSteenwyk" src="../_images/Steenwyk.jpg" style="width: 35%;" /></a></p>
 <p><a class="reference external" href="https://scholar.google.com/citations?user=VXV2j6gAAAAJ&amp;hl=en"><img alt="GoogleScholarSteenwyk" src="../_images/GoogleScholar.png" style="width: 4.5%;" /></a> <a class="reference external" href="https://github.com/JLSteenwyk"><img alt="GitHubSteenwyk" src="../_images/Github.png" style="width: 4.5%;" /></a> <a class="reference external" href="https://twitter.com/jlsteenwyk"><img alt="TwitterSteenwyk" src="../_images/Twitter.png" style="width: 4.5%;" /></a></p>
-<p><a class="reference external" href="https://jlsteenwyk.github.io/">Jacob L. Steenwyk</a> is a Howard Hughes Medical Institute
-Gilliam fellow in the <a class="reference external" href="https://as.vanderbilt.edu/rokaslab/">Antonis Rokas Laboratory</a> at
-<a class="reference external" href="https://www.vanderbilt.edu/">Vanderbilt University</a>. His research foci include understanding
-the parameters that influence genome stability, the genomics of microbial domestication, and
-the evolution of pathogenicity. Beyond research, Steenwyk aims to make education more accessible
-through diverse avenues of community engagement. Find out more information at his
-<a class="reference external" href="http://jlsteenwyk.github.io/">personal website</a>.</p>
+<p><a class="reference external" href="https://jlsteenwyk.com/">Jacob L. Steenwyk</a> is an independent researcher. An
+evolutionary biologist and bioinformatician, Steenwyk studies genome evolution, evaluates
+AI for science and builds open-source research tools. Find publications, software and contact details on the
+<a class="reference external" href="https://jlsteenwyk.com/">Steenwyk website</a>.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>

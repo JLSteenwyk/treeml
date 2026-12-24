@@ -1,0 +1,19 @@
+# treeml
+
+> treeml provides scikit-learn compatible models for species data that account for shared evolutionary history. Install it and fit a phylogenetic random forest.
+
+## Documentation
+
+- [treeml — Phylogenetic machine learning in Python](https://jlsteenwyk.com/treeml/): treeml provides scikit-learn compatible models for species data that account for shared evolutionary history. Install it and fit a phylogenetic random forest.
+- [Phylogenetic machine learning tutorials — treeml](https://jlsteenwyk.com/treeml/tutorials/): Predict continuous and discrete traits across species, compare models with and without phylogenetic correction, and explain predictions with SHAP.
+- [treeml estimators, cross-validation and tuning](https://jlsteenwyk.com/treeml/advanced/): Choose phylogenetic random forest, gradient boosting, SVM, nearest-neighbor or linear models, then set up cross-validation, tuning and SHAP.
+- [Phylogenetic machine learning FAQ — treeml](https://jlsteenwyk.com/treeml/frequently_asked_questions/): What is phylogenetic non-independence, when should you correct for it and how does treeml differ from PGLS? Find answers on trees and validation.
+- [About treeml — Why species data need correction](https://jlsteenwyk.com/treeml/about/): Related species are not independent data points. Learn how treeml corrects for shared ancestry with eigenvectors, whitening and cross-validation.
+- [treeml release notes](https://jlsteenwyk.com/treeml/change_log/): Track changes to treeml estimators, phylogenetic cross-validation, hyperparameter tuning, SHAP explanations and supported Python versions.
+- [Related phylogenetics tools — treeml](https://jlsteenwyk.com/treeml/other_software/): Prepare and check the trees behind a treeml model with ClipKIT and PhyKIT, or find other open-source tools for evolutionary analysis.
+
+## Software and citation
+
+- [Source code](https://github.com/JLSteenwyk/treeml)
+- [Python package](https://pypi.org/project/treeml/)
+- [Software metadata](https://jlsteenwyk.com/treeml/software.jsonld)
