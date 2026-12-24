@@ -4,10 +4,14 @@ treeml
 ^^^^^
 
 
-treeml is a phylogenetic machine learning library that provides scikit-learn compatible estimators accounting for evolutionary non-independence among species.
+treeml is a free, open-source Python library for phylogenetic machine learning. It provides
+scikit-learn compatible models, including random forests, gradient boosting and support vector
+machines, that account for shared evolutionary history among species. It requires Python 3.11 or
+newer.
 
 
-If you found treeml useful, please cite: [TBD]
+To cite treeml, name the version you used and link to the
+`GitHub repository <https://github.com/JLSteenwyk/treeml>`__.
 
 
 Quick Start
@@ -33,7 +37,7 @@ Below are more detailed instructions, including alternative installation methods
 
 **1) Installation**
 
-To help ensure treeml can be installed using your favorite workflow, we have made treeml available from pip, source, and the anaconda cloud.
+To help ensure treeml can be installed using your favorite workflow, we have made treeml available from pip and source.
 
 **Install from pip**
 
@@ -89,18 +93,6 @@ virtual environment for your installation:
 	make install
 
 Note: the virtual environment must be activated to use treeml.
-
-|
-
-**Install from anaconda**
-
-To install via anaconda, execute the following command:
-
-.. code-block:: shell
-
-	conda install bioconda::treeml
-
-Visit here for more information: https://anaconda.org/bioconda/treeml
 
 |
 
