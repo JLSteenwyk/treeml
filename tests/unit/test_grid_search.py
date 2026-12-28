@@ -278,3 +278,106 @@ def test_randomized_search_predict():
     search.fit(X, y)
     preds = search.predict(X)
     assert preds.shape == (6,)
+
+
+# --- Tests for sharing tree results between candidates ---
+
+def _search_arrays(search, X):
+    return [
+        search.cv_results_["mean_test_score"],
+        search.cv_results_["std_test_score"],
+        search.predict(X),
+    ]
+
+
+@pytest.mark.parametrize("settings", [
+    {},
+    {"whiten_target": True},
+    {"include_eigenvectors": False},
+    {"whiten_features": False},
+    # the inner model may then overwrite the features it is given
+    {"copy_X": False, "include_eigenvectors": False},
+])
+@pytest.mark.parametrize("use_gene_trees", [False, True])
+def test_shared_tree_results_do_not_change_search(
+    monkeypatch, settings, use_gene_trees
+):
+    from treeml import PhyloGridSearchCV, PhyloRidge
+    from treeml.estimators._base import PhyloCache
+    X, y, _, tree, names = _make_test_data()
+    gene_trees = None
+    if use_gene_trees:
+        gt_nwk = "((A:0.8,C:0.8):1.2,(B:1.0,D:1.0):1.0,(E:1.0,F:1.0):1.0);"
+        gene_trees = [Phylo.read(StringIO(gt_nwk), "newick")]
+
+    def run():
+        # eigenvector_variance changes the eigenvectors within one search
+        grid = {"alpha": [0.1, 1.0, 10.0]}
+        if settings.get("include_eigenvectors", True):
+            grid["eigenvector_variance"] = [0.5, 0.95]
+        search = PhyloGridSearchCV(
+            PhyloRidge(**settings), grid,
+            tree=tree, species_names=names, gene_trees=gene_trees, cv=2,
+            scoring="neg_mean_squared_error",
+        )
+        return _search_arrays(search.fit(X, y), X)
+
+    shared = run()
+    monkeypatch.setattr(PhyloCache, "get", lambda self, key, compute: compute())
+    separate = run()
+
+    for actual, expected in zip(shared, separate):
+        np.testing.assert_array_equal(actual, expected)
+
+
+def test_search_builds_each_covariance_matrix_once(monkeypatch):
+    from phykit.services.tree import vcv_utils
+    from treeml import PhyloGridSearchCV, PhyloRidge
+    X, y, _, tree, names = _make_test_data()
+    build = vcv_utils.build_vcv_matrix
+    calls = []
+
+    def counted(tree, ordered_names):
+        calls.append(tuple(ordered_names))
+        return build(tree, ordered_names)
+
+    monkeypatch.setattr(vcv_utils, "build_vcv_matrix", counted)
+    PhyloGridSearchCV(
+        PhyloRidge(), {"alpha": [0.1, 1.0, 10.0, 100.0]},
+        tree=tree, species_names=names, cv=2,
+        scoring="neg_mean_squared_error",
+    ).fit(X, y)
+
+    # each half of the species, which both folds use, and all for the refit
+    assert len(calls) == len(set(calls)) == 3
+
+
+def test_search_does_not_keep_tree_results():
+    from treeml import PhyloGridSearchCV, PhyloRidge
+    X, y, _, tree, names = _make_test_data()
+    search = PhyloGridSearchCV(
+        PhyloRidge(), {"alpha": [0.1, 1.0]},
+        tree=tree, species_names=names, cv=2,
+        scoring="neg_mean_squared_error",
+    ).fit(X, y)
+    before = search.predict(X)
+    assert search._inner_search.best_estimator_._cache is None
+    assert "_phylo_cache" not in vars(search.best_estimator_)
+
+    # a changed tree must be used after the search
+    tree.root.clades[0].branch_length = 9.0
+    assert not np.array_equal(search.predict(X), before)
+
+
+def test_cache_stops_storing_at_its_size_limit():
+    from treeml.estimators._base import PhyloCache
+    cache = PhyloCache(max_bytes=100)
+    calls = []
+
+    def compute():
+        calls.append(1)
+        return np.zeros(10), None
+
+    for key in ("a", "a", "b", "b"):
+        cache.get(key, compute)
+    assert len(calls) == 3

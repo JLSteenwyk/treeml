@@ -1,10 +1,13 @@
 from typing import List, Optional
 
+from contextlib import contextmanager
 import copy
 
 import numpy as np
 from sklearn.base import BaseEstimator, is_classifier
 from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
+
+from treeml.estimators._base import PhyloBaseEstimator, PhyloCache
 
 
 def _auto_scoring(estimator, y):
@@ -42,12 +45,26 @@ class _PhyloEstimatorAdapter(BaseEstimator):
         species_names: List[str],
         gene_trees: Optional[List] = None,
         _has_index_col: bool = False,
+        _cache: Optional[PhyloCache] = None,
     ):
         self.estimator = estimator
         self.tree = tree
         self.species_names = species_names
         self.gene_trees = gene_trees
         self._has_index_col = _has_index_col
+        self._cache = _cache
+
+    @contextmanager
+    def _use_cache(self):
+        """Lend the search's cache to the estimator for one call."""
+        if self._cache is None or not isinstance(self.estimator, PhyloBaseEstimator):
+            yield
+            return
+        self.estimator._phylo_cache = self._cache
+        try:
+            yield
+        finally:
+            del self.estimator._phylo_cache
 
     def _split_X(self, X):
         """Split X into real features, subset species names, and gene_trees."""
@@ -62,32 +79,35 @@ class _PhyloEstimatorAdapter(BaseEstimator):
 
     def fit(self, X, y, **kwargs):
         X_real, subset_names, gt = self._split_X(X)
-        self.estimator.fit(
-            X_real, y,
-            tree=self.tree,
-            species_names=subset_names,
-            gene_trees=gt,
-            **kwargs,
-        )
+        with self._use_cache():
+            self.estimator.fit(
+                X_real, y,
+                tree=self.tree,
+                species_names=subset_names,
+                gene_trees=gt,
+                **kwargs,
+            )
         return self
 
     def predict(self, X):
         X_real, subset_names, gt = self._split_X(X)
-        return self.estimator.predict(
-            X_real,
-            tree=self.tree,
-            species_names=subset_names,
-            gene_trees=gt,
-        )
+        with self._use_cache():
+            return self.estimator.predict(
+                X_real,
+                tree=self.tree,
+                species_names=subset_names,
+                gene_trees=gt,
+            )
 
     def predict_proba(self, X):
         X_real, subset_names, gt = self._split_X(X)
-        return self.estimator.predict_proba(
-            X_real,
-            tree=self.tree,
-            species_names=subset_names,
-            gene_trees=gt,
-        )
+        with self._use_cache():
+            return self.estimator.predict_proba(
+                X_real,
+                tree=self.tree,
+                species_names=subset_names,
+                gene_trees=gt,
+            )
 
     def __sklearn_clone__(self):
         """Custom clone that preserves tree/species_names bindings."""
@@ -98,6 +118,7 @@ class _PhyloEstimatorAdapter(BaseEstimator):
             species_names=self.species_names,
             gene_trees=self.gene_trees,
             _has_index_col=self._has_index_col,
+            _cache=self._cache,
         )
 
     def get_params(self, deep=True):
@@ -155,6 +176,21 @@ class _BasePhyloSearchCV:
                 n_splits=self.cv,
             )
         return self.cv
+
+    def _fit_inner_search(self, X_idx, y):
+        """Fit the inner search, sharing tree results between candidates."""
+        cache = PhyloCache()
+        adapter = self._inner_search.estimator
+        adapter._cache = cache
+        try:
+            self._inner_search.fit(X_idx, y)
+        finally:
+            # The tree may change after the search, and results can be large
+            cache.clear()
+            adapter._cache = None
+            best = getattr(self._inner_search, "best_estimator_", None)
+            if best is not None:
+                best._cache = None
 
     @staticmethod
     def _add_index_col(X):
@@ -251,7 +287,7 @@ class PhyloGridSearchCV(_BasePhyloSearchCV):
             refit=self.refit,
             **self.kwargs,
         )
-        self._inner_search.fit(X_idx, y)
+        self._fit_inner_search(X_idx, y)
         return self
 
 
@@ -311,5 +347,5 @@ class PhyloRandomizedSearchCV(_BasePhyloSearchCV):
             random_state=self.random_state,
             **self.kwargs,
         )
-        self._inner_search.fit(X_idx, y)
+        self._fit_inner_search(X_idx, y)
         return self

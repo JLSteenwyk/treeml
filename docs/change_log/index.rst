@@ -6,6 +6,10 @@ Change log
 
 Major changes to treeml are summarized here.
 
+**Unreleased**
+
+- Faster ``PhyloGridSearchCV`` and ``PhyloRandomizedSearchCV``, with the same results. Covariance matrices, eigenvectors and whitened features are computed once per fold instead of once per candidate.
+
 **0.1.1**
 
 - Documentation improvements and expanded FAQ
